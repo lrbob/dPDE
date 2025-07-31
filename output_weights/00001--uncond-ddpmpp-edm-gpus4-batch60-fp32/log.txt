@@ -1,0 +1,57 @@
+Loading dataset...
+/home/lr/miniconda3/envs/DiffusionPDE/lib/python3.9/site-packages/torch/utils/data/sampler.py:68: UserWarning: `data_source` argument is not used and will be removed in 2.2.0.You may still have custom implementation that utilizes it.
+  warnings.warn(
+Constructing network...
+
+EDMPrecond                  Parameters  Buffers  Output shape         Datatype
+---                         ---         ---      ---                  ---     
+model.map_noise             -           -        [15, 128]            float32 
+model.map_layer0            66048       -        [15, 512]            float32 
+model.map_layer1            262656      -        [15, 512]            float32 
+model.enc.128x128_conv      2432        -        [15, 128, 128, 128]  float32 
+model.enc.128x128_block0    1050368     -        [15, 256, 128, 128]  float32 
+model.enc.128x128_block1    1312512     -        [15, 256, 128, 128]  float32 
+model.enc.128x128_block2    1312512     -        [15, 256, 128, 128]  float32 
+model.enc.128x128_block3    1312512     -        [15, 256, 128, 128]  float32 
+model.enc.64x64_down        1378304     8        [15, 256, 64, 64]    float32 
+model.enc.64x64_block0      1312512     -        [15, 256, 64, 64]    float32 
+model.enc.64x64_block1      1312512     -        [15, 256, 64, 64]    float32 
+model.enc.64x64_block2      1312512     -        [15, 256, 64, 64]    float32 
+model.enc.64x64_block3      1312512     -        [15, 256, 64, 64]    float32 
+model.enc.32x32_down        1378304     8        [15, 256, 32, 32]    float32 
+model.enc.32x32_block0      1312512     -        [15, 256, 32, 32]    float32 
+model.enc.32x32_block1      1312512     -        [15, 256, 32, 32]    float32 
+model.enc.32x32_block2      1312512     -        [15, 256, 32, 32]    float32 
+model.enc.32x32_block3      1312512     -        [15, 256, 32, 32]    float32 
+model.dec.32x32_in0         1576192     -        [15, 256, 32, 32]    float32 
+model.dec.32x32_in1         1312512     -        [15, 256, 32, 32]    float32 
+model.dec.32x32_block0      2034176     -        [15, 256, 32, 32]    float32 
+model.dec.32x32_block1      2034176     -        [15, 256, 32, 32]    float32 
+model.dec.32x32_block2      2034176     -        [15, 256, 32, 32]    float32 
+model.dec.32x32_block3      2034176     -        [15, 256, 32, 32]    float32 
+model.dec.32x32_block4      2034176     -        [15, 256, 32, 32]    float32 
+model.dec.64x64_up          1378304     8        [15, 256, 64, 64]    float32 
+model.dec.64x64_block0      2034176     -        [15, 256, 64, 64]    float32 
+model.dec.64x64_block1      2034176     -        [15, 256, 64, 64]    float32 
+model.dec.64x64_block2      2034176     -        [15, 256, 64, 64]    float32 
+model.dec.64x64_block3      2034176     -        [15, 256, 64, 64]    float32 
+model.dec.64x64_block4      2034176     -        [15, 256, 64, 64]    float32 
+model.dec.128x128_up        1378304     8        [15, 256, 128, 128]  float32 
+model.dec.128x128_block0    2034176     -        [15, 256, 128, 128]  float32 
+model.dec.128x128_block1    2034176     -        [15, 256, 128, 128]  float32 
+model.dec.128x128_block2    2034176     -        [15, 256, 128, 128]  float32 
+model.dec.128x128_block3    2034176     -        [15, 256, 128, 128]  float32 
+model.dec.128x128_block4    1706240     -        [15, 256, 128, 128]  float32 
+model.dec.128x128_aux_norm  512         -        [15, 256, 128, 128]  float32 
+model.dec.128x128_aux_conv  4610        -        [15, 2, 128, 128]    float32 
+model                       1152        -        [15, 2, 128, 128]    float32 
+<top-level>                 -           -        [15, 2, 128, 128]    float32 
+---                         ---         ---      ---                  ---     
+Total                       54412034    32       -                    -       
+
+Setting up optimizer...
+Training for 20000 kimg...
+
+tick 0     kimg 0.1       time 15s          sec/tick 8.2     sec/kimg 136.44  maintenance 6.8    cpumem 1.73   gpumem 26.80  reserved 28.07 
+
+Aborted!

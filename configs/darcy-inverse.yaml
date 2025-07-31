@@ -1,0 +1,28 @@
+data:
+  name: 'Darcy'
+  datapath: 'data/testing/darcy.mat'
+  offset: 1001
+
+test:
+  pre-trained: 'pretrained-models/pretrained-darcy.pkl'
+  iterations: 2000
+  problem_type: 'inverse'
+
+generate:
+  seed: 0
+  device: 'cuda'
+  batch_size: 1
+  sigma_min: 0.002
+  sigma_max: 80
+  rho: 7
+  zeta_obs_a: 0
+  zeta_obs_u: 5000
+  zeta_pde: 100
+  # 新增代码
+  zeta_ms: 0.1 # 要想得到与原版 DiffusionPDE 相同的行为，只需在配置中将 zeta_ms 设为 0（或删除该项）
+  multiscale_weights: [1.0, 0.5, 0.25]
+  zeta_fft: 0.1
+  use_high_freq_weight: false
+  enable_multiscale: true
+  enable_freq: true
+  use_wandb: false

@@ -1,0 +1,73 @@
+Loading dataset...
+/home/lr/miniconda3/envs/DiffusionPDE/lib/python3.9/site-packages/torch/utils/data/sampler.py:68: UserWarning: `data_source` argument is not used and will be removed in 2.2.0.You may still have custom implementation that utilizes it.
+  warnings.warn(
+Constructing network...
+
+EDMPrecond                  Parameters  Buffers  Output shape         Datatype
+---                         ---         ---      ---                  ---     
+model.map_noise             -           -        [26, 128]            float32 
+model.map_layer0            66048       -        [26, 512]            float32 
+model.map_layer1            262656      -        [26, 512]            float32 
+model.enc.128x128_conv      2432        -        [26, 128, 128, 128]  float32 
+model.enc.128x128_block0    1050368     -        [26, 256, 128, 128]  float32 
+model.enc.128x128_block1    1312512     -        [26, 256, 128, 128]  float32 
+model.enc.128x128_block2    1312512     -        [26, 256, 128, 128]  float32 
+model.enc.128x128_block3    1312512     -        [26, 256, 128, 128]  float32 
+model.enc.64x64_down        1378304     8        [26, 256, 64, 64]    float32 
+model.enc.64x64_block0      1312512     -        [26, 256, 64, 64]    float32 
+model.enc.64x64_block1      1312512     -        [26, 256, 64, 64]    float32 
+model.enc.64x64_block2      1312512     -        [26, 256, 64, 64]    float32 
+model.enc.64x64_block3      1312512     -        [26, 256, 64, 64]    float32 
+model.enc.32x32_down        1378304     8        [26, 256, 32, 32]    float32 
+model.enc.32x32_block0      1312512     -        [26, 256, 32, 32]    float32 
+model.enc.32x32_block1      1312512     -        [26, 256, 32, 32]    float32 
+model.enc.32x32_block2      1312512     -        [26, 256, 32, 32]    float32 
+model.enc.32x32_block3      1312512     -        [26, 256, 32, 32]    float32 
+model.dec.32x32_in0         1576192     -        [26, 256, 32, 32]    float32 
+model.dec.32x32_in1         1312512     -        [26, 256, 32, 32]    float32 
+model.dec.32x32_block0      2034176     -        [26, 256, 32, 32]    float32 
+model.dec.32x32_block1      2034176     -        [26, 256, 32, 32]    float32 
+model.dec.32x32_block2      2034176     -        [26, 256, 32, 32]    float32 
+model.dec.32x32_block3      2034176     -        [26, 256, 32, 32]    float32 
+model.dec.32x32_block4      2034176     -        [26, 256, 32, 32]    float32 
+model.dec.64x64_up          1378304     8        [26, 256, 64, 64]    float32 
+model.dec.64x64_block0      2034176     -        [26, 256, 64, 64]    float32 
+model.dec.64x64_block1      2034176     -        [26, 256, 64, 64]    float32 
+model.dec.64x64_block2      2034176     -        [26, 256, 64, 64]    float32 
+model.dec.64x64_block3      2034176     -        [26, 256, 64, 64]    float32 
+model.dec.64x64_block4      2034176     -        [26, 256, 64, 64]    float32 
+model.dec.128x128_up        1378304     8        [26, 256, 128, 128]  float32 
+model.dec.128x128_block0    2034176     -        [26, 256, 128, 128]  float32 
+model.dec.128x128_block1    2034176     -        [26, 256, 128, 128]  float32 
+model.dec.128x128_block2    2034176     -        [26, 256, 128, 128]  float32 
+model.dec.128x128_block3    2034176     -        [26, 256, 128, 128]  float32 
+model.dec.128x128_block4    1706240     -        [26, 256, 128, 128]  float32 
+model.dec.128x128_aux_norm  512         -        [26, 256, 128, 128]  float32 
+model.dec.128x128_aux_conv  4610        -        [26, 2, 128, 128]    float32 
+model                       1152        -        [26, 2, 128, 128]    float32 
+<top-level>                 -           -        [26, 2, 128, 128]    float32 
+---                         ---         ---      ---                  ---     
+Total                       54412034    32       -                    -       
+
+Setting up optimizer...
+Training for 20000 kimg...
+
+tick 0     kimg 0.1       time 21s          sec/tick 13.3    sec/kimg 128.26  maintenance 8.1    cpumem 1.78   gpumem 45.01  reserved 46.81 
+tick 1     kimg 10.2      time 2m 51s       sec/tick 148.5   sec/kimg 14.73   maintenance 0.6    cpumem 2.03   gpumem 45.26  reserved 46.58 
+tick 2     kimg 20.3      time 5m 31s       sec/tick 160.4   sec/kimg 15.90   maintenance 0.0    cpumem 2.03   gpumem 45.26  reserved 46.56 
+tick 3     kimg 30.4      time 8m 15s       sec/tick 164.4   sec/kimg 16.30   maintenance 0.0    cpumem 2.03   gpumem 45.26  reserved 46.56 
+tick 4     kimg 40.5      time 11m 00s      sec/tick 165.0   sec/kimg 16.35   maintenance 0.0    cpumem 2.03   gpumem 45.26  reserved 46.56 
+tick 5     kimg 50.5      time 13m 47s      sec/tick 166.7   sec/kimg 16.52   maintenance 0.0    cpumem 2.03   gpumem 45.26  reserved 46.56 
+tick 6     kimg 60.6      time 16m 34s      sec/tick 167.0   sec/kimg 16.55   maintenance 0.0    cpumem 2.03   gpumem 45.26  reserved 46.56 
+tick 7     kimg 70.7      time 19m 22s      sec/tick 167.5   sec/kimg 16.61   maintenance 0.0    cpumem 2.03   gpumem 45.26  reserved 46.56 
+tick 8     kimg 80.8      time 22m 09s      sec/tick 167.7   sec/kimg 16.63   maintenance 0.0    cpumem 2.03   gpumem 45.26  reserved 46.56 
+tick 9     kimg 90.9      time 24m 57s      sec/tick 167.3   sec/kimg 16.58   maintenance 0.0    cpumem 2.03   gpumem 45.26  reserved 46.56 
+tick 10    kimg 101.0     time 27m 44s      sec/tick 167.3   sec/kimg 16.59   maintenance 0.0    cpumem 2.03   gpumem 45.26  reserved 46.56 
+tick 11    kimg 111.1     time 30m 31s      sec/tick 166.9   sec/kimg 16.55   maintenance 0.0    cpumem 2.03   gpumem 45.26  reserved 46.56 
+tick 12    kimg 121.2     time 33m 19s      sec/tick 168.2   sec/kimg 16.68   maintenance 0.0    cpumem 2.03   gpumem 45.26  reserved 46.56 
+tick 13    kimg 131.2     time 36m 09s      sec/tick 169.5   sec/kimg 16.81   maintenance 0.0    cpumem 2.03   gpumem 45.26  reserved 46.56 
+tick 14    kimg 141.3     time 38m 58s      sec/tick 169.7   sec/kimg 16.82   maintenance 0.0    cpumem 2.04   gpumem 45.26  reserved 46.56 
+tick 15    kimg 151.4     time 41m 49s      sec/tick 170.2   sec/kimg 16.87   maintenance 0.0    cpumem 2.04   gpumem 45.26  reserved 46.56 
+tick 16    kimg 161.5     time 44m 37s      sec/tick 168.7   sec/kimg 16.72   maintenance 0.0    cpumem 2.04   gpumem 45.26  reserved 46.56 
+
+Aborted!
