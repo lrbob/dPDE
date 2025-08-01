@@ -1,0 +1,7 @@
+# 假设训练数据已经处理并存放在 data/training/darcy 目录
+# --arch=ddpmpp 表示使用原始架构，--arch=pyramid 表示使用金字塔式架构
+
+# 1. 训练原始架构作为基线
+CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --standalone --nproc_per_node=4 train.py   --outdir=pretrained-darcy-new   --data=/home/lr/Desktop/workspace/DiffusionPDE/data/training/Darcy-merged   --cond=0   --arch=pyramid   --lambda_ms=0.5   --lambda_freq=0.5   --high_freq_boost   --batch=160   --batch-gpu=40   --tick=10   --snap=50   --dump=100   --duration=5   --ema=0.05   --seed=42 --lr=0.02
+# 2. 训练金字塔式 U‑Net
+ CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --standalone --nproc_per_node=4 train.py   --outdir=pretrained-darcyPyramid-new   --data=/home/lr/Desktop/workspace/DiffusionPDE/data/training/Darcy-merged   --cond=0   --arch=pyramid   --lambda_ms=0.5   --lambda_freq=0.5   --high_freq_boost   --batch=184   --batch-gpu=46   --tick=10   --snap=50   --dump=100   --duration=5   --ema=0.05   --seed=42 --lr=0.03

@@ -77,6 +77,12 @@ def parse_int_list(s):
 @click.option('--resume',        help='Resume from previous training state', metavar='PT',          type=str)
 @click.option('-n', '--dry-run', help='Print training options and exit',                            is_flag=True)
 
+######################新增代码###############################################
+@click.option("--lambda_ms", type=float, default=0.0, help="训练阶段多尺度监督损失的权重 (0 表示不启用)")
+@click.option("--lambda_freq", type=float, default=0.0, help="训练阶段频域约束损失的权重 (0 表示不启用)")
+@click.option("--high_freq_boost", is_flag=True, help="频域损失中是否提升高频权重")
+
+
 def main(**kwargs):
     """Train diffusion-based generative model using the techniques described in the
     paper "Elucidating the Design Space of Diffusion-Based Generative Models".
@@ -138,7 +144,17 @@ def main(**kwargs):
         assert opts.precond == 'edm'
         c.network_kwargs.class_name = 'training.networks.EDMPrecond'
         c.loss_kwargs.class_name = 'training.loss.EDMLoss'
-
+    ######################新增代码##################################
+    # 如果启用了训练阶段的物理约束损失，则使用自定义的损失类
+    if getattr(opts, 'lambda_ms', 0.0) > 0.0 or getattr(opts, 'lambda_freq', 0.0) > 0.0:
+        c.loss_kwargs.class_name = 'training.loss.PhysicsGuidedEDMLoss'
+        c.loss_kwargs.lambda_ms  = opts.lambda_ms
+        c.loss_kwargs.lambda_freq = opts.lambda_freq
+        # 可选：传入多尺度因子、权重和高频增强等额外参数
+        c.loss_kwargs.multiscale_factors = [1, 2, 4]
+        c.loss_kwargs.ms_weights = [1.0, 0.5, 0.25]
+        c.loss_kwargs.high_freq_boost = opts.high_freq_boost
+#################################################################################
     # Network options.
     if opts.cbase is not None:
         c.network_kwargs.model_channels = opts.cbase

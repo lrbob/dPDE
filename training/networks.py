@@ -459,30 +459,154 @@ class DhariwalUNet(torch.nn.Module):
             x = block(x, emb)
         x = self.out_conv(silu(self.out_norm(x)))
         return x
+# ######################新增代码######################
+
+# @persistence.persistent_class
+# class PyramidUNet(DhariwalUNet):
+#     """U-Net with feature pyramid fusion."""
+
+#     def __init__(self, img_resolution, in_channels, out_channels, label_dim=0, augment_dim=0,
+#                  model_channels=192, channel_mult=[1,2,3,4], channel_mult_emb=4, num_blocks=3,
+#                  attn_resolutions=[32,16,8], dropout=0.10, label_dropout=0):
+#         super().__init__(img_resolution=img_resolution, in_channels=in_channels, out_channels=out_channels,
+#                          label_dim=label_dim, augment_dim=augment_dim, model_channels=model_channels,
+#                          channel_mult=channel_mult, channel_mult_emb=channel_mult_emb, num_blocks=num_blocks,
+#                          attn_resolutions=attn_resolutions, dropout=dropout, label_dropout=label_dropout)
+
+#         ##################新增代码####################
+#         self.img_resolution = img_resolution
+#         self.img_channels   = in_channels
+#         self.label_dim      = label_dim
+#         #############################################
+#         self.model_channels = model_channels
+#         self.channel_mult = list(channel_mult)
+#         self.num_blocks = num_blocks
+#         fpn_channels = model_channels
+#         self.fpn_lateral = torch.nn.ModuleList()
+#         for mult in reversed(self.channel_mult):
+#             self.fpn_lateral.append(Conv2d(in_channels=model_channels * mult, out_channels=fpn_channels, kernel=1))
+#         # 原来的代码： self.pyramid_output_conv = Conv2d(in_channels=fpn_channels, out_channels=out_channels, kernel=3, padding=1) 
+#         # 新增代码
+#         self.pyramid_output_conv = Conv2d(in_channels=fpn_channels, out_channels=out_channels, kernel=3)
+
+#     def forward(self, x, noise_labels, class_labels, augment_labels=None):
+#         emb = self.map_noise(noise_labels)
+#         if self.map_augment is not None and augment_labels is not None:
+#             emb = emb + self.map_augment(augment_labels)
+#         emb = silu(self.map_layer0(emb))
+#         emb = self.map_layer1(emb)
+#         if self.map_label is not None:
+#             tmp = class_labels
+#             if self.training and self.label_dropout:
+#                 tmp = tmp * (torch.rand([x.shape[0], 1], device=x.device) >= self.label_dropout).to(tmp.dtype)
+#             emb = emb + self.map_label(tmp)
+#         emb = silu(emb)
+
+#         feats = []
+#         for level, mult in enumerate(self.channel_mult):
+#             res = self.img_resolution >> level
+#             if level == 0:
+#                 x = self.enc[f'{res}x{res}_conv'](x)
+#             else:
+#                 x = self.enc[f'{res}x{res}_down'](x, emb)
+#             for idx in range(self.num_blocks):
+#                 x = self.enc[f'{res}x{res}_block{idx}'](x, emb)
+#             feats.append(x)
+
+#         p = self.fpn_lateral[0](feats[-1])
+#         for feat, lat in zip(reversed(feats[:-1]), self.fpn_lateral[1:]):
+#             p = lat(feat) + torch.nn.functional.interpolate(p, size=feat.shape[-2:], mode='nearest')
+#         out = self.pyramid_output_conv(p)
+#         return out
+
+# ###################################################
+
 ######################新增代码######################
-
 @persistence.persistent_class
-class PyramidUNet(DhariwalUNet):
-    """U-Net with feature pyramid fusion."""
+class PyramidUNet(torch.nn.Module):
+    """重新实现的 U‑Net，保留噪声/标签嵌入与编码器，并在此基础上添加特征金字塔输出分支。"""
 
-    def __init__(self, img_resolution, in_channels, out_channels, label_dim=0, augment_dim=0,
-                 model_channels=192, channel_mult=[1,2,3,4], channel_mult_emb=4, num_blocks=3,
-                 attn_resolutions=[32,16,8], dropout=0.10, label_dropout=0):
-        super().__init__(img_resolution=img_resolution, in_channels=in_channels, out_channels=out_channels,
-                         label_dim=label_dim, augment_dim=augment_dim, model_channels=model_channels,
-                         channel_mult=channel_mult, channel_mult_emb=channel_mult_emb, num_blocks=num_blocks,
-                         attn_resolutions=attn_resolutions, dropout=dropout, label_dropout=label_dropout)
+    def __init__(self,
+                 img_resolution, in_channels, out_channels,
+                 label_dim=0, augment_dim=0,
+                 model_channels=192, channel_mult=[1, 2, 3, 4],
+                 channel_mult_emb=4, num_blocks=3,
+                 attn_resolutions=[32, 16, 8],
+                 dropout=0.10, label_dropout=0):
+        super().__init__()
+        self.label_dropout = label_dropout
+        self.img_resolution = img_resolution
+        self.img_channels   = in_channels
+        self.label_dim      = label_dim
+        self.channel_mult   = list(channel_mult)
+        self.num_blocks     = num_blocks
 
-        self.model_channels = model_channels
-        self.channel_mult = list(channel_mult)
-        self.num_blocks = num_blocks
+        # --------- 基于 DhariwalUNet 的映射层构建 ---------
+        emb_channels = model_channels * channel_mult_emb
+        init    = dict(init_mode='kaiming_uniform', init_weight=np.sqrt(1/3), init_bias=np.sqrt(1/3))
+        init_zero = dict(init_mode='kaiming_uniform', init_weight=0, init_bias=0)
+        block_kwargs = dict(
+            emb_channels=emb_channels,
+            channels_per_head=64,
+            dropout=dropout,
+            init=init,
+            init_zero=init_zero
+        )
+
+        # 噪声/增强/标签映射
+        self.map_noise = PositionalEmbedding(num_channels=model_channels)
+        self.map_augment = Linear(in_features=augment_dim, out_features=model_channels, bias=False, **init_zero) if augment_dim else None
+        self.map_layer0 = Linear(in_features=model_channels, out_features=emb_channels, **init)
+        self.map_layer1 = Linear(in_features=emb_channels, out_features=emb_channels, **init)
+        self.map_label = Linear(in_features=label_dim, out_features=emb_channels, bias=False, init_mode='kaiming_normal',
+                                init_weight=np.sqrt(label_dim)) if label_dim else None
+
+        # --------- 编码器：与原版一致 ---------
+        # self.enc 按分辨率构建：第一层为 Conv2d，后续层为下采样 UNetBlock，再加若干残差块
+        self.enc = torch.nn.ModuleDict()
+        cout = in_channels
+        for level, mult in enumerate(channel_mult):
+            res = img_resolution >> level
+            if level == 0:
+                cin = cout
+                cout = model_channels * mult
+                self.enc[f'{res}x{res}_conv'] = Conv2d(in_channels=cin, out_channels=cout, kernel=3, **init)
+            else:
+                self.enc[f'{res}x{res}_down'] = UNetBlock(in_channels=cout, out_channels=cout, down=True, **block_kwargs)
+            for idx in range(num_blocks):
+                cin = cout
+                cout = model_channels * mult
+                self.enc[f'{res}x{res}_block{idx}'] = UNetBlock(
+                    in_channels=cin,
+                    out_channels=cout,
+                    attention=(res in attn_resolutions),
+                    **block_kwargs
+                )
+
+        # --------- 金字塔分支(FPN) ---------
         fpn_channels = model_channels
         self.fpn_lateral = torch.nn.ModuleList()
         for mult in reversed(self.channel_mult):
-            self.fpn_lateral.append(Conv2d(in_channels=model_channels * mult, out_channels=fpn_channels, kernel=1))
-        self.pyramid_output_conv = Conv2d(in_channels=fpn_channels, out_channels=out_channels, kernel=3, padding=1)
+            # 1×1 lateral conv 将不同分辨率的通道数映射到同一维度
+            self.fpn_lateral.append(
+                Conv2d(
+                    in_channels=model_channels * mult,
+                    out_channels=fpn_channels,
+                    kernel=1,
+                    **init
+                )
+            )
+        # 最终 3×3 卷积输出，使用零初始化以便稳定训练
+        self.pyramid_output_conv = Conv2d(
+            in_channels=fpn_channels,
+            out_channels=out_channels,
+            kernel=3,
+            **init_zero
+        )
 
     def forward(self, x, noise_labels, class_labels, augment_labels=None):
+        """前向传播：噪声/标签嵌入 -> 编码器 -> FPN -> 输出。"""
+        # ----- 嵌入处理 -----
         emb = self.map_noise(noise_labels)
         if self.map_augment is not None and augment_labels is not None:
             emb = emb + self.map_augment(augment_labels)
@@ -495,6 +619,7 @@ class PyramidUNet(DhariwalUNet):
             emb = emb + self.map_label(tmp)
         emb = silu(emb)
 
+        # ----- 编码器：逐分辨率提取特征并存储 -----
         feats = []
         for level, mult in enumerate(self.channel_mult):
             res = self.img_resolution >> level
@@ -506,13 +631,22 @@ class PyramidUNet(DhariwalUNet):
                 x = self.enc[f'{res}x{res}_block{idx}'](x, emb)
             feats.append(x)
 
+        # ----- 特征金字塔融合 -----
+        # 从最低分辨率开始逐层上采样并和高分辨率特征相加
         p = self.fpn_lateral[0](feats[-1])
         for feat, lat in zip(reversed(feats[:-1]), self.fpn_lateral[1:]):
-            p = lat(feat) + torch.nn.functional.interpolate(p, size=feat.shape[-2:], mode='nearest')
+            p = lat(feat) + torch.nn.functional.interpolate(
+                p, size=feat.shape[-2:], mode='nearest'
+            )
+
+        # ----- 输出 -----
         out = self.pyramid_output_conv(p)
         return out
+######################新增代码结束######################
 
-###################################################
+
+
+
 #----------------------------------------------------------------------------
 # Preconditioning corresponding to the variance preserving (VP) formulation
 # from the paper "Score-Based Generative Modeling through Stochastic

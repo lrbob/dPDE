@@ -1,0 +1,45 @@
+Loading dataset...
+/home/lr/miniconda3/envs/DiffusionPDE/lib/python3.9/site-packages/torch/utils/data/sampler.py:68: UserWarning: `data_source` argument is not used and will be removed in 2.2.0.You may still have custom implementation that utilizes it.
+  warnings.warn(
+Constructing network...
+
+EDMPrecond                 Parameters  Buffers  Output shape         Datatype
+---                        ---         ---      ---                  ---     
+model.map_noise            -           -        [40, 192]            float32 
+model.map_layer0           148224      -        [40, 768]            float32 
+model.map_layer1           590592      -        [40, 768]            float32 
+model.enc.128x128_conv     3648        -        [40, 192, 128, 128]  float32 
+model.enc.128x128_block0   960000      -        [40, 192, 128, 128]  float32 
+model.enc.128x128_block1   960000      -        [40, 192, 128, 128]  float32 
+model.enc.128x128_block2   960000      -        [40, 192, 128, 128]  float32 
+model.enc.64x64_down       960000      8        [40, 192, 64, 64]    float32 
+model.enc.64x64_block0     2657280     -        [40, 384, 64, 64]    float32 
+model.enc.64x64_block1     3247104     -        [40, 384, 64, 64]    float32 
+model.enc.64x64_block2     3247104     -        [40, 384, 64, 64]    float32 
+model.enc.32x32_down       3247104     8        [40, 384, 32, 32]    float32 
+model.enc.32x32_block0     7417920     -        [40, 576, 32, 32]    float32 
+model.enc.32x32_block1     8191872     -        [40, 576, 32, 32]    float32 
+model.enc.32x32_block2     8191872     -        [40, 576, 32, 32]    float32 
+model.enc.16x16_down       6861312     8        [40, 576, 16, 16]    float32 
+model.enc.16x16_block0     13282176    -        [40, 768, 16, 16]    float32 
+model.enc.16x16_block1     14166528    -        [40, 768, 16, 16]    float32 
+model.enc.16x16_block2     14166528    -        [40, 768, 16, 16]    float32 
+model.fpn_lateral.0        147648      -        [40, 192, 16, 16]    float32 
+model.fpn_lateral.1        110784      -        [40, 192, 32, 32]    float32 
+model.fpn_lateral.2        73920       -        [40, 192, 64, 64]    float32 
+model.fpn_lateral.3        37056       -        [40, 192, 128, 128]  float32 
+model.pyramid_output_conv  3458        -        [40, 2, 128, 128]    float32 
+model                      1728        -        [40, 2, 128, 128]    float32 
+<top-level>                -           -        [40, 2, 128, 128]    float32 
+---                        ---         ---      ---                  ---     
+Total                      89633858    24       -                    -       
+
+Setting up optimizer...
+Training for 5000 kimg...
+
+tick 0     kimg 0.2       time 17s          sec/tick 9.3     sec/kimg 58.31   maintenance 7.6    cpumem 1.80   gpumem 31.83  reserved 34.09 
+tick 1     kimg 10.2      time 1m 13s       sec/tick 55.2    sec/kimg 5.48    maintenance 0.9    cpumem 2.48   gpumem 32.50  reserved 35.76 
+tick 2     kimg 20.3      time 2m 09s       sec/tick 55.7    sec/kimg 5.53    maintenance 0.2    cpumem 2.48   gpumem 32.50  reserved 35.76 
+tick 3     kimg 30.4      time 3m 07s       sec/tick 57.6    sec/kimg 5.71    maintenance 0.2    cpumem 2.48   gpumem 32.50  reserved 35.76 
+
+Aborted!

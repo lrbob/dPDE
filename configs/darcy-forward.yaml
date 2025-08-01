@@ -1,10 +1,10 @@
 data:
   name: 'Darcy'
-  datapath: 'data/testing/darcy.mat'
+  datapath: '/home/lr/Desktop/workspace/DiffusionPDE/dataset_generation/testing/testing/darcy.mat'
   offset: 1001
 
 test:
-  pre-trained: 'pretrained-models/pretrained-darcy.pkl'
+  pre-trained: '/home/lr/Desktop/workspace/DiffusionPDE/pretrained-darcy-new/00000-Darcy-merged-uncond-pyramid-edm-gpus4-batch160-fp32/network-snapshot-005000.pkl'
   iterations: 2000
   problem_type: 'forward'
 
@@ -19,10 +19,10 @@ generate:
   zeta_obs_u: 0
   zeta_pde: 100
   # 新增代码
-  zeta_ms: 0.1 # 要想得到与原版 DiffusionPDE 相同的行为，只需在配置中将 zeta_ms 设为 0（或删除该项）
+  zeta_ms: 0 # 要想得到与原版 DiffusionPDE 相同的行为，只需在配置中将 zeta_ms 设为 0（或删除该项）
   multiscale_weights: [1.0, 0.5, 0.25]
-  zeta_fft: 0.1
+  zeta_fft: 0
   use_high_freq_weight: false
-  enable_multiscale: true
-  enable_freq: true
+  enable_multiscale: false
+  enable_freq: false
   use_wandb: false

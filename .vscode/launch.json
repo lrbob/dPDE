@@ -1,0 +1,38 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Debug dPDE Train",
+        "type": "python",
+        "request": "launch",
+        "module": "torch.distributed.run",
+        "args": [
+          "--standalone",
+          "--nproc_per_node=1",
+          "train.py",
+          "--outdir=pretrained-darcy-new",
+          "--data=/home/lr/Desktop/workspace/DiffusionPDE/data/training/Darcy-merged",
+          "--cond=0",
+          "--arch=pyramid",
+          "--lambda_ms=0.5",
+          "--lambda_freq=0.5",
+          "--high_freq_boost",
+          "--batch=160",
+          "--batch-gpu=40",
+          "--tick=10",
+          "--snap=50",
+          "--dump=100",
+          "--duration=5",
+          "--ema=0.05",
+          "--seed=42",
+          "--lr=0.02"
+        ],
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "0,1,2,3"
+        },
+        "console": "integratedTerminal",
+        "justMyCode": true
+      }
+    ]
+  }
+  

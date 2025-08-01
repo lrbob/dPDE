@@ -10,7 +10,7 @@ os.makedirs(os.path.dirname(output_base_path), exist_ok=True)
 # Load raw training data from .mat files
 for j in range(1, 6):
     print(f"Processing file {j}...")
-    training_raw_data = sio.loadmat(f"/home/lr/Desktop/workspace/DiffusionPDE/dataset_generation/testing/testing/darcy.mat")
+    training_raw_data = sio.loadmat(f"/home/lr/Desktop/workspace/DiffusionPDE/dataset_generation/testing/testing/darcy_{i}.mat")
     a = training_raw_data["thresh_a_data"]
     u = training_raw_data["thresh_p_data"]
 

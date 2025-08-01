@@ -1,0 +1,537 @@
+Loading dataset...
+/home/lr/miniconda3/envs/DiffusionPDE/lib/python3.9/site-packages/torch/utils/data/sampler.py:68: UserWarning: `data_source` argument is not used and will be removed in 2.2.0.You may still have custom implementation that utilizes it.
+  warnings.warn(
+Constructing network...
+
+EDMPrecond                 Parameters  Buffers  Output shape         Datatype
+---                        ---         ---      ---                  ---     
+model.map_noise            -           -        [46, 192]            float32 
+model.map_layer0           148224      -        [46, 768]            float32 
+model.map_layer1           590592      -        [46, 768]            float32 
+model.enc.128x128_conv     3648        -        [46, 192, 128, 128]  float32 
+model.enc.128x128_block0   960000      -        [46, 192, 128, 128]  float32 
+model.enc.128x128_block1   960000      -        [46, 192, 128, 128]  float32 
+model.enc.128x128_block2   960000      -        [46, 192, 128, 128]  float32 
+model.enc.64x64_down       960000      8        [46, 192, 64, 64]    float32 
+model.enc.64x64_block0     2657280     -        [46, 384, 64, 64]    float32 
+model.enc.64x64_block1     3247104     -        [46, 384, 64, 64]    float32 
+model.enc.64x64_block2     3247104     -        [46, 384, 64, 64]    float32 
+model.enc.32x32_down       3247104     8        [46, 384, 32, 32]    float32 
+model.enc.32x32_block0     7417920     -        [46, 576, 32, 32]    float32 
+model.enc.32x32_block1     8191872     -        [46, 576, 32, 32]    float32 
+model.enc.32x32_block2     8191872     -        [46, 576, 32, 32]    float32 
+model.enc.16x16_down       6861312     8        [46, 576, 16, 16]    float32 
+model.enc.16x16_block0     13282176    -        [46, 768, 16, 16]    float32 
+model.enc.16x16_block1     14166528    -        [46, 768, 16, 16]    float32 
+model.enc.16x16_block2     14166528    -        [46, 768, 16, 16]    float32 
+model.fpn_lateral.0        147648      -        [46, 192, 16, 16]    float32 
+model.fpn_lateral.1        110784      -        [46, 192, 32, 32]    float32 
+model.fpn_lateral.2        73920       -        [46, 192, 64, 64]    float32 
+model.fpn_lateral.3        37056       -        [46, 192, 128, 128]  float32 
+model.pyramid_output_conv  3458        -        [46, 2, 128, 128]    float32 
+model                      1728        -        [46, 2, 128, 128]    float32 
+<top-level>                -           -        [46, 2, 128, 128]    float32 
+---                        ---         ---      ---                  ---     
+Total                      89633858    24       -                    -       
+
+Setting up optimizer...
+Training for 5000 kimg...
+
+tick 0     kimg 0.2       time 19s          sec/tick 10.6    sec/kimg 57.82   maintenance 8.0    cpumem 1.88   gpumem 36.42  reserved 39.00 
+tick 1     kimg 10.3      time 1m 13s       sec/tick 54.0    sec/kimg 5.33    maintenance 0.9    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 2     kimg 20.4      time 2m 08s       sec/tick 54.5    sec/kimg 5.39    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 3     kimg 30.5      time 3m 05s       sec/tick 56.2    sec/kimg 5.55    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 4     kimg 40.7      time 4m 04s       sec/tick 58.9    sec/kimg 5.82    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 5     kimg 50.8      time 5m 04s       sec/tick 60.3    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 6     kimg 60.9      time 6m 05s       sec/tick 60.6    sec/kimg 5.99    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 7     kimg 71.0      time 7m 08s       sec/tick 61.8    sec/kimg 6.11    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 8     kimg 81.1      time 8m 10s       sec/tick 61.6    sec/kimg 6.09    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 9     kimg 91.3      time 9m 11s       sec/tick 61.2    sec/kimg 6.05    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 10    kimg 101.4     time 10m 13s      sec/tick 61.4    sec/kimg 6.07    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 11    kimg 111.5     time 11m 16s      sec/tick 62.6    sec/kimg 6.18    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 12    kimg 121.6     time 12m 18s      sec/tick 61.7    sec/kimg 6.09    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 13    kimg 131.7     time 13m 20s      sec/tick 61.8    sec/kimg 6.11    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 14    kimg 141.9     time 14m 22s      sec/tick 61.5    sec/kimg 6.08    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 15    kimg 152.0     time 15m 24s      sec/tick 61.8    sec/kimg 6.10    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 16    kimg 162.1     time 16m 26s      sec/tick 61.7    sec/kimg 6.10    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 17    kimg 172.2     time 17m 27s      sec/tick 61.1    sec/kimg 6.03    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 18    kimg 182.3     time 18m 29s      sec/tick 61.4    sec/kimg 6.07    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 19    kimg 192.5     time 19m 30s      sec/tick 60.8    sec/kimg 6.01    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 20    kimg 202.6     time 20m 31s      sec/tick 60.8    sec/kimg 6.01    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 21    kimg 212.7     time 21m 33s      sec/tick 61.4    sec/kimg 6.07    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 22    kimg 222.8     time 22m 34s      sec/tick 61.2    sec/kimg 6.05    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 23    kimg 232.9     time 23m 36s      sec/tick 61.5    sec/kimg 6.08    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 24    kimg 243.1     time 24m 38s      sec/tick 61.3    sec/kimg 6.06    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 25    kimg 253.2     time 25m 39s      sec/tick 61.3    sec/kimg 6.06    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 26    kimg 263.3     time 26m 42s      sec/tick 61.7    sec/kimg 6.10    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 27    kimg 273.4     time 27m 43s      sec/tick 61.3    sec/kimg 6.05    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 28    kimg 283.5     time 28m 45s      sec/tick 61.2    sec/kimg 6.04    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 29    kimg 293.7     time 29m 47s      sec/tick 61.5    sec/kimg 6.07    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 30    kimg 303.8     time 30m 48s      sec/tick 61.6    sec/kimg 6.09    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 31    kimg 313.9     time 31m 50s      sec/tick 61.8    sec/kimg 6.10    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 32    kimg 324.0     time 32m 52s      sec/tick 61.2    sec/kimg 6.04    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 33    kimg 334.1     time 33m 54s      sec/tick 61.6    sec/kimg 6.09    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 34    kimg 344.3     time 34m 55s      sec/tick 60.9    sec/kimg 6.02    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 35    kimg 354.4     time 35m 57s      sec/tick 61.0    sec/kimg 6.03    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 36    kimg 364.5     time 36m 58s      sec/tick 61.5    sec/kimg 6.08    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 37    kimg 374.6     time 38m 00s      sec/tick 61.6    sec/kimg 6.09    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 38    kimg 384.7     time 39m 01s      sec/tick 60.9    sec/kimg 6.02    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 39    kimg 394.9     time 40m 03s      sec/tick 61.5    sec/kimg 6.08    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 40    kimg 405.0     time 41m 05s      sec/tick 61.1    sec/kimg 6.04    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 41    kimg 415.1     time 42m 06s      sec/tick 61.0    sec/kimg 6.03    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 42    kimg 425.2     time 43m 08s      sec/tick 61.1    sec/kimg 6.03    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 43    kimg 435.3     time 44m 10s      sec/tick 61.8    sec/kimg 6.11    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 44    kimg 445.5     time 45m 11s      sec/tick 61.1    sec/kimg 6.04    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 45    kimg 455.6     time 46m 13s      sec/tick 61.3    sec/kimg 6.06    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 46    kimg 465.7     time 47m 15s      sec/tick 62.2    sec/kimg 6.14    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 47    kimg 475.8     time 48m 17s      sec/tick 61.2    sec/kimg 6.05    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 48    kimg 485.9     time 49m 18s      sec/tick 61.3    sec/kimg 6.05    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 49    kimg 496.1     time 50m 20s      sec/tick 61.4    sec/kimg 6.07    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 50    kimg 506.2     time 51m 22s      sec/tick 61.1    sec/kimg 6.03    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 51    kimg 516.3     time 52m 23s      sec/tick 61.0    sec/kimg 6.02    maintenance 0.9    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 52    kimg 526.4     time 53m 25s      sec/tick 60.8    sec/kimg 6.01    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 53    kimg 536.5     time 54m 26s      sec/tick 61.3    sec/kimg 6.06    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 54    kimg 546.7     time 55m 27s      sec/tick 60.9    sec/kimg 6.02    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 55    kimg 556.8     time 56m 29s      sec/tick 61.5    sec/kimg 6.07    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 56    kimg 566.9     time 57m 31s      sec/tick 61.2    sec/kimg 6.05    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 57    kimg 577.0     time 58m 32s      sec/tick 61.1    sec/kimg 6.04    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 58    kimg 587.1     time 59m 34s      sec/tick 61.5    sec/kimg 6.08    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 59    kimg 597.3     time 1h 00m 35s   sec/tick 60.7    sec/kimg 6.00    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 60    kimg 607.4     time 1h 01m 37s   sec/tick 61.4    sec/kimg 6.06    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 61    kimg 617.5     time 1h 02m 39s   sec/tick 61.2    sec/kimg 6.05    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 62    kimg 627.6     time 1h 03m 41s   sec/tick 61.7    sec/kimg 6.10    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 63    kimg 637.7     time 1h 04m 42s   sec/tick 60.9    sec/kimg 6.02    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 64    kimg 647.9     time 1h 05m 44s   sec/tick 61.7    sec/kimg 6.10    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 65    kimg 658.0     time 1h 06m 46s   sec/tick 61.1    sec/kimg 6.04    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 66    kimg 668.1     time 1h 07m 47s   sec/tick 61.4    sec/kimg 6.06    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 67    kimg 678.2     time 1h 08m 48s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 68    kimg 688.3     time 1h 09m 50s   sec/tick 61.3    sec/kimg 6.06    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 69    kimg 698.5     time 1h 10m 51s   sec/tick 61.3    sec/kimg 6.06    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 70    kimg 708.6     time 1h 11m 53s   sec/tick 61.0    sec/kimg 6.03    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 71    kimg 718.7     time 1h 12m 54s   sec/tick 60.8    sec/kimg 6.01    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 72    kimg 728.8     time 1h 13m 55s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 73    kimg 738.9     time 1h 14m 56s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 74    kimg 749.1     time 1h 15m 57s   sec/tick 61.1    sec/kimg 6.04    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 75    kimg 759.2     time 1h 16m 58s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 76    kimg 769.3     time 1h 17m 59s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 77    kimg 779.4     time 1h 19m 00s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 78    kimg 789.5     time 1h 20m 01s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 79    kimg 799.7     time 1h 21m 02s   sec/tick 61.1    sec/kimg 6.04    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 80    kimg 809.8     time 1h 22m 03s   sec/tick 60.8    sec/kimg 6.01    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 81    kimg 819.9     time 1h 23m 04s   sec/tick 60.8    sec/kimg 6.01    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 82    kimg 830.0     time 1h 24m 06s   sec/tick 61.0    sec/kimg 6.03    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 83    kimg 840.1     time 1h 25m 07s   sec/tick 60.7    sec/kimg 6.00    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 84    kimg 850.3     time 1h 26m 08s   sec/tick 61.1    sec/kimg 6.04    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 85    kimg 860.4     time 1h 27m 09s   sec/tick 60.9    sec/kimg 6.02    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 86    kimg 870.5     time 1h 28m 10s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 87    kimg 880.6     time 1h 29m 11s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 88    kimg 890.7     time 1h 30m 12s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 89    kimg 900.9     time 1h 31m 13s   sec/tick 60.8    sec/kimg 6.01    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 90    kimg 911.0     time 1h 32m 14s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 91    kimg 921.1     time 1h 33m 15s   sec/tick 61.0    sec/kimg 6.02    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 92    kimg 931.2     time 1h 34m 16s   sec/tick 60.8    sec/kimg 6.01    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 93    kimg 941.3     time 1h 35m 17s   sec/tick 60.8    sec/kimg 6.01    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 94    kimg 951.5     time 1h 36m 18s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 95    kimg 961.6     time 1h 37m 19s   sec/tick 60.9    sec/kimg 6.02    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 96    kimg 971.7     time 1h 38m 20s   sec/tick 60.9    sec/kimg 6.02    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 97    kimg 981.8     time 1h 39m 22s   sec/tick 61.2    sec/kimg 6.05    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 98    kimg 991.9     time 1h 40m 23s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 99    kimg 1002.1    time 1h 41m 24s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 100   kimg 1012.2    time 1h 42m 25s   sec/tick 60.9    sec/kimg 6.02    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 101   kimg 1022.3    time 1h 43m 27s   sec/tick 60.3    sec/kimg 5.96    maintenance 2.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 102   kimg 1032.4    time 1h 44m 28s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 103   kimg 1042.5    time 1h 45m 30s   sec/tick 60.9    sec/kimg 6.01    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 104   kimg 1052.7    time 1h 46m 31s   sec/tick 61.0    sec/kimg 6.03    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 105   kimg 1062.8    time 1h 47m 32s   sec/tick 60.9    sec/kimg 6.02    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 106   kimg 1072.9    time 1h 48m 34s   sec/tick 61.1    sec/kimg 6.04    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 107   kimg 1083.0    time 1h 49m 35s   sec/tick 60.9    sec/kimg 6.02    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 108   kimg 1093.1    time 1h 50m 36s   sec/tick 61.0    sec/kimg 6.02    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 109   kimg 1103.3    time 1h 51m 36s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 110   kimg 1113.4    time 1h 52m 37s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 111   kimg 1123.5    time 1h 53m 38s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 112   kimg 1133.6    time 1h 54m 39s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 113   kimg 1143.7    time 1h 55m 40s   sec/tick 60.9    sec/kimg 6.02    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 114   kimg 1153.9    time 1h 56m 41s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 115   kimg 1164.0    time 1h 57m 43s   sec/tick 61.0    sec/kimg 6.02    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 116   kimg 1174.1    time 1h 58m 44s   sec/tick 60.8    sec/kimg 6.01    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 117   kimg 1184.2    time 1h 59m 45s   sec/tick 60.7    sec/kimg 5.99    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 118   kimg 1194.3    time 2h 00m 46s   sec/tick 60.8    sec/kimg 6.01    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 119   kimg 1204.5    time 2h 01m 47s   sec/tick 60.8    sec/kimg 6.01    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 120   kimg 1214.6    time 2h 02m 48s   sec/tick 60.7    sec/kimg 5.99    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 121   kimg 1224.7    time 2h 03m 49s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 122   kimg 1234.8    time 2h 04m 50s   sec/tick 60.9    sec/kimg 6.02    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 123   kimg 1244.9    time 2h 05m 51s   sec/tick 61.0    sec/kimg 6.02    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 124   kimg 1255.1    time 2h 06m 53s   sec/tick 61.1    sec/kimg 6.04    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 125   kimg 1265.2    time 2h 07m 54s   sec/tick 60.7    sec/kimg 6.00    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 126   kimg 1275.3    time 2h 08m 55s   sec/tick 60.8    sec/kimg 6.01    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 127   kimg 1285.4    time 2h 09m 56s   sec/tick 61.0    sec/kimg 6.02    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 128   kimg 1295.5    time 2h 10m 57s   sec/tick 60.4    sec/kimg 5.96    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 129   kimg 1305.7    time 2h 11m 58s   sec/tick 60.9    sec/kimg 6.01    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 130   kimg 1315.8    time 2h 13m 00s   sec/tick 61.0    sec/kimg 6.03    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 131   kimg 1325.9    time 2h 14m 00s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 132   kimg 1336.0    time 2h 15m 00s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 133   kimg 1346.1    time 2h 16m 01s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 134   kimg 1356.3    time 2h 17m 02s   sec/tick 60.8    sec/kimg 6.00    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 135   kimg 1366.4    time 2h 18m 03s   sec/tick 61.1    sec/kimg 6.04    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 136   kimg 1376.5    time 2h 19m 03s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 137   kimg 1386.6    time 2h 20m 05s   sec/tick 61.2    sec/kimg 6.05    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 138   kimg 1396.7    time 2h 21m 06s   sec/tick 60.9    sec/kimg 6.02    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 139   kimg 1406.9    time 2h 22m 07s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 140   kimg 1417.0    time 2h 23m 08s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 141   kimg 1427.1    time 2h 24m 09s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 142   kimg 1437.2    time 2h 25m 10s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 143   kimg 1447.3    time 2h 26m 10s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 144   kimg 1457.5    time 2h 27m 11s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 145   kimg 1467.6    time 2h 28m 12s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 146   kimg 1477.7    time 2h 29m 12s   sec/tick 59.7    sec/kimg 5.90    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 147   kimg 1487.8    time 2h 30m 12s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 148   kimg 1497.9    time 2h 31m 13s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 149   kimg 1508.1    time 2h 32m 14s   sec/tick 60.4    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 150   kimg 1518.2    time 2h 33m 14s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 151   kimg 1528.3    time 2h 34m 15s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.9    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 152   kimg 1538.4    time 2h 35m 16s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 153   kimg 1548.5    time 2h 36m 16s   sec/tick 60.1    sec/kimg 5.93    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 154   kimg 1558.7    time 2h 37m 17s   sec/tick 60.3    sec/kimg 5.95    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 155   kimg 1568.8    time 2h 38m 18s   sec/tick 61.2    sec/kimg 6.04    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 156   kimg 1578.9    time 2h 39m 19s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 157   kimg 1589.0    time 2h 40m 20s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 158   kimg 1599.1    time 2h 41m 21s   sec/tick 60.7    sec/kimg 6.00    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 159   kimg 1609.3    time 2h 42m 21s   sec/tick 60.2    sec/kimg 5.94    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 160   kimg 1619.4    time 2h 43m 22s   sec/tick 60.9    sec/kimg 6.02    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 161   kimg 1629.5    time 2h 44m 23s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 162   kimg 1639.6    time 2h 45m 23s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 163   kimg 1649.7    time 2h 46m 24s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 164   kimg 1659.9    time 2h 47m 25s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 165   kimg 1670.0    time 2h 48m 26s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 166   kimg 1680.1    time 2h 49m 27s   sec/tick 60.7    sec/kimg 6.00    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 167   kimg 1690.2    time 2h 50m 27s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 168   kimg 1700.3    time 2h 51m 29s   sec/tick 60.8    sec/kimg 6.00    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 169   kimg 1710.5    time 2h 52m 30s   sec/tick 61.0    sec/kimg 6.03    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 170   kimg 1720.6    time 2h 53m 31s   sec/tick 60.7    sec/kimg 6.00    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 171   kimg 1730.7    time 2h 54m 31s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 172   kimg 1740.8    time 2h 55m 33s   sec/tick 61.1    sec/kimg 6.04    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 173   kimg 1750.9    time 2h 56m 33s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 174   kimg 1761.1    time 2h 57m 34s   sec/tick 61.1    sec/kimg 6.04    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 175   kimg 1771.2    time 2h 58m 35s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 176   kimg 1781.3    time 2h 59m 36s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 177   kimg 1791.4    time 3h 00m 37s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 178   kimg 1801.5    time 3h 01m 38s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 179   kimg 1811.7    time 3h 02m 39s   sec/tick 60.7    sec/kimg 5.99    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 180   kimg 1821.8    time 3h 03m 40s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 181   kimg 1831.9    time 3h 04m 41s   sec/tick 60.9    sec/kimg 6.02    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 182   kimg 1842.0    time 3h 05m 42s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 183   kimg 1852.1    time 3h 06m 43s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 184   kimg 1862.3    time 3h 07m 43s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 185   kimg 1872.4    time 3h 08m 44s   sec/tick 60.7    sec/kimg 5.99    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 186   kimg 1882.5    time 3h 09m 45s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 187   kimg 1892.6    time 3h 10m 46s   sec/tick 61.0    sec/kimg 6.03    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 188   kimg 1902.7    time 3h 11m 47s   sec/tick 60.7    sec/kimg 6.00    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 189   kimg 1912.9    time 3h 12m 48s   sec/tick 60.7    sec/kimg 6.00    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 190   kimg 1923.0    time 3h 13m 49s   sec/tick 60.7    sec/kimg 6.00    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 191   kimg 1933.1    time 3h 14m 51s   sec/tick 61.1    sec/kimg 6.04    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 192   kimg 1943.2    time 3h 15m 52s   sec/tick 60.8    sec/kimg 6.01    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 193   kimg 1953.3    time 3h 16m 52s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 194   kimg 1963.5    time 3h 17m 53s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 195   kimg 1973.6    time 3h 18m 54s   sec/tick 60.8    sec/kimg 6.01    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 196   kimg 1983.7    time 3h 19m 54s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 197   kimg 1993.8    time 3h 20m 55s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 198   kimg 2003.9    time 3h 21m 56s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 199   kimg 2014.1    time 3h 22m 56s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 200   kimg 2024.2    time 3h 23m 57s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 201   kimg 2034.3    time 3h 24m 59s   sec/tick 59.9    sec/kimg 5.92    maintenance 2.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 202   kimg 2044.4    time 3h 26m 00s   sec/tick 60.7    sec/kimg 6.00    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 203   kimg 2054.5    time 3h 27m 00s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 204   kimg 2064.7    time 3h 28m 01s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 205   kimg 2074.8    time 3h 29m 02s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 206   kimg 2084.9    time 3h 30m 02s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 207   kimg 2095.0    time 3h 31m 03s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 208   kimg 2105.1    time 3h 32m 03s   sec/tick 60.5    sec/kimg 5.97    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 209   kimg 2115.3    time 3h 33m 04s   sec/tick 60.0    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 210   kimg 2125.4    time 3h 34m 05s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 211   kimg 2135.5    time 3h 35m 06s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 212   kimg 2145.6    time 3h 36m 06s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 213   kimg 2155.7    time 3h 37m 07s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 214   kimg 2165.9    time 3h 38m 08s   sec/tick 60.7    sec/kimg 6.00    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 215   kimg 2176.0    time 3h 39m 09s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 216   kimg 2186.1    time 3h 40m 09s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 217   kimg 2196.2    time 3h 41m 10s   sec/tick 60.6    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 218   kimg 2206.3    time 3h 42m 11s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 219   kimg 2216.5    time 3h 43m 12s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 220   kimg 2226.6    time 3h 44m 13s   sec/tick 60.8    sec/kimg 6.01    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 221   kimg 2236.7    time 3h 45m 14s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 222   kimg 2246.8    time 3h 46m 14s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 223   kimg 2256.9    time 3h 47m 15s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 224   kimg 2267.1    time 3h 48m 15s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 225   kimg 2277.2    time 3h 49m 16s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 226   kimg 2287.3    time 3h 50m 16s   sec/tick 60.0    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 227   kimg 2297.4    time 3h 51m 17s   sec/tick 61.1    sec/kimg 6.03    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 228   kimg 2307.5    time 3h 52m 18s   sec/tick 60.7    sec/kimg 6.00    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 229   kimg 2317.7    time 3h 53m 19s   sec/tick 60.3    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 230   kimg 2327.8    time 3h 54m 20s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 231   kimg 2337.9    time 3h 55m 20s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 232   kimg 2348.0    time 3h 56m 21s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 233   kimg 2358.1    time 3h 57m 22s   sec/tick 61.1    sec/kimg 6.04    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 234   kimg 2368.3    time 3h 58m 23s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 235   kimg 2378.4    time 3h 59m 23s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 236   kimg 2388.5    time 4h 00m 24s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 237   kimg 2398.6    time 4h 01m 25s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 238   kimg 2408.7    time 4h 02m 26s   sec/tick 60.9    sec/kimg 6.01    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 239   kimg 2418.9    time 4h 03m 26s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 240   kimg 2429.0    time 4h 04m 27s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 241   kimg 2439.1    time 4h 05m 27s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 242   kimg 2449.2    time 4h 06m 28s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 243   kimg 2459.3    time 4h 07m 29s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 244   kimg 2469.5    time 4h 08m 29s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 245   kimg 2479.6    time 4h 09m 30s   sec/tick 60.7    sec/kimg 6.00    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 246   kimg 2489.7    time 4h 10m 31s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 247   kimg 2499.8    time 4h 11m 32s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 248   kimg 2509.9    time 4h 12m 32s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 249   kimg 2520.1    time 4h 13m 33s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 250   kimg 2530.2    time 4h 14m 34s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 251   kimg 2540.3    time 4h 15m 35s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.8    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 252   kimg 2550.4    time 4h 16m 35s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 253   kimg 2560.5    time 4h 17m 36s   sec/tick 61.2    sec/kimg 6.05    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 254   kimg 2570.7    time 4h 18m 37s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 255   kimg 2580.8    time 4h 19m 38s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 256   kimg 2590.9    time 4h 20m 38s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 257   kimg 2601.0    time 4h 21m 39s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 258   kimg 2611.1    time 4h 22m 39s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 259   kimg 2621.3    time 4h 23m 39s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 260   kimg 2631.4    time 4h 24m 40s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 261   kimg 2641.5    time 4h 25m 40s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 262   kimg 2651.6    time 4h 26m 41s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 263   kimg 2661.7    time 4h 27m 41s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 264   kimg 2671.9    time 4h 28m 41s   sec/tick 59.7    sec/kimg 5.90    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 265   kimg 2682.0    time 4h 29m 41s   sec/tick 59.5    sec/kimg 5.88    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 266   kimg 2692.1    time 4h 30m 42s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 267   kimg 2702.2    time 4h 31m 42s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 268   kimg 2712.3    time 4h 32m 43s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 269   kimg 2722.5    time 4h 33m 43s   sec/tick 59.7    sec/kimg 5.90    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 270   kimg 2732.6    time 4h 34m 44s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 271   kimg 2742.7    time 4h 35m 44s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 272   kimg 2752.8    time 4h 36m 45s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 273   kimg 2762.9    time 4h 37m 45s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 274   kimg 2773.1    time 4h 38m 45s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 275   kimg 2783.2    time 4h 39m 46s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 276   kimg 2793.3    time 4h 40m 47s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 277   kimg 2803.4    time 4h 41m 47s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 278   kimg 2813.5    time 4h 42m 47s   sec/tick 59.5    sec/kimg 5.87    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 279   kimg 2823.7    time 4h 43m 47s   sec/tick 59.3    sec/kimg 5.86    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 280   kimg 2833.8    time 4h 44m 47s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 281   kimg 2843.9    time 4h 45m 47s   sec/tick 59.8    sec/kimg 5.90    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 282   kimg 2854.0    time 4h 46m 48s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 283   kimg 2864.1    time 4h 47m 48s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 284   kimg 2874.3    time 4h 48m 49s   sec/tick 60.3    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 285   kimg 2884.4    time 4h 49m 49s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 286   kimg 2894.5    time 4h 50m 50s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 287   kimg 2904.6    time 4h 51m 50s   sec/tick 59.8    sec/kimg 5.90    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 288   kimg 2914.7    time 4h 52m 50s   sec/tick 60.3    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 289   kimg 2924.9    time 4h 53m 51s   sec/tick 60.3    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 290   kimg 2935.0    time 4h 54m 51s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 291   kimg 2945.1    time 4h 55m 52s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 292   kimg 2955.2    time 4h 56m 52s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 293   kimg 2965.3    time 4h 57m 52s   sec/tick 59.7    sec/kimg 5.90    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 294   kimg 2975.5    time 4h 58m 53s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 295   kimg 2985.6    time 4h 59m 53s   sec/tick 60.2    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 296   kimg 2995.7    time 5h 00m 54s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 297   kimg 3005.8    time 5h 01m 54s   sec/tick 59.6    sec/kimg 5.89    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 298   kimg 3015.9    time 5h 02m 54s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 299   kimg 3026.1    time 5h 03m 54s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 300   kimg 3036.2    time 5h 04m 55s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 301   kimg 3046.3    time 5h 05m 56s   sec/tick 59.0    sec/kimg 5.83    maintenance 2.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 302   kimg 3056.4    time 5h 06m 56s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 303   kimg 3066.5    time 5h 07m 56s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 304   kimg 3076.7    time 5h 08m 57s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 305   kimg 3086.8    time 5h 09m 57s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 306   kimg 3096.9    time 5h 10m 57s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 307   kimg 3107.0    time 5h 11m 58s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 308   kimg 3117.1    time 5h 12m 58s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 309   kimg 3127.3    time 5h 13m 59s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 310   kimg 3137.4    time 5h 14m 59s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 311   kimg 3147.5    time 5h 16m 00s   sec/tick 60.1    sec/kimg 5.93    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 312   kimg 3157.6    time 5h 17m 00s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 313   kimg 3167.7    time 5h 18m 02s   sec/tick 60.9    sec/kimg 6.01    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 314   kimg 3177.9    time 5h 19m 02s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 315   kimg 3188.0    time 5h 20m 02s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 316   kimg 3198.1    time 5h 21m 03s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 317   kimg 3208.2    time 5h 22m 04s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 318   kimg 3218.3    time 5h 23m 05s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 319   kimg 3228.5    time 5h 24m 05s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 320   kimg 3238.6    time 5h 25m 06s   sec/tick 60.2    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 321   kimg 3248.7    time 5h 26m 06s   sec/tick 59.9    sec/kimg 5.91    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 322   kimg 3258.8    time 5h 27m 07s   sec/tick 60.7    sec/kimg 6.00    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 323   kimg 3268.9    time 5h 28m 07s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 324   kimg 3279.1    time 5h 29m 07s   sec/tick 59.6    sec/kimg 5.89    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 325   kimg 3289.2    time 5h 30m 08s   sec/tick 60.6    sec/kimg 5.99    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 326   kimg 3299.3    time 5h 31m 09s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 327   kimg 3309.4    time 5h 32m 09s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 328   kimg 3319.5    time 5h 33m 10s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 329   kimg 3329.7    time 5h 34m 11s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 330   kimg 3339.8    time 5h 35m 11s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 331   kimg 3349.9    time 5h 36m 11s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 332   kimg 3360.0    time 5h 37m 12s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 333   kimg 3370.1    time 5h 38m 12s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 334   kimg 3380.3    time 5h 39m 13s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 335   kimg 3390.4    time 5h 40m 14s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 336   kimg 3400.5    time 5h 41m 14s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 337   kimg 3410.6    time 5h 42m 14s   sec/tick 59.7    sec/kimg 5.90    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 338   kimg 3420.7    time 5h 43m 15s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 339   kimg 3430.9    time 5h 44m 15s   sec/tick 59.6    sec/kimg 5.89    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 340   kimg 3441.0    time 5h 45m 15s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 341   kimg 3451.1    time 5h 46m 15s   sec/tick 59.8    sec/kimg 5.90    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 342   kimg 3461.2    time 5h 47m 15s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 343   kimg 3471.3    time 5h 48m 15s   sec/tick 59.8    sec/kimg 5.90    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 344   kimg 3481.5    time 5h 49m 16s   sec/tick 60.8    sec/kimg 6.00    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 345   kimg 3491.6    time 5h 50m 16s   sec/tick 59.7    sec/kimg 5.89    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 346   kimg 3501.7    time 5h 51m 17s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 347   kimg 3511.8    time 5h 52m 17s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 348   kimg 3521.9    time 5h 53m 18s   sec/tick 60.4    sec/kimg 5.96    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 349   kimg 3532.1    time 5h 54m 18s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 350   kimg 3542.2    time 5h 55m 19s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 351   kimg 3552.3    time 5h 56m 19s   sec/tick 59.5    sec/kimg 5.88    maintenance 0.8    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 352   kimg 3562.4    time 5h 57m 20s   sec/tick 60.7    sec/kimg 5.99    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 353   kimg 3572.5    time 5h 58m 19s   sec/tick 59.2    sec/kimg 5.85    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 354   kimg 3582.7    time 5h 59m 20s   sec/tick 60.3    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 355   kimg 3592.8    time 6h 00m 20s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 356   kimg 3602.9    time 6h 01m 21s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 357   kimg 3613.0    time 6h 02m 21s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 358   kimg 3623.1    time 6h 03m 22s   sec/tick 60.5    sec/kimg 5.97    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 359   kimg 3633.3    time 6h 04m 22s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 360   kimg 3643.4    time 6h 05m 22s   sec/tick 59.6    sec/kimg 5.89    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 361   kimg 3653.5    time 6h 06m 23s   sec/tick 60.4    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 362   kimg 3663.6    time 6h 07m 23s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 363   kimg 3673.7    time 6h 08m 23s   sec/tick 59.9    sec/kimg 5.91    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 364   kimg 3683.9    time 6h 09m 24s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 365   kimg 3694.0    time 6h 10m 25s   sec/tick 60.2    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 366   kimg 3704.1    time 6h 11m 25s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 367   kimg 3714.2    time 6h 12m 25s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 368   kimg 3724.3    time 6h 13m 25s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 369   kimg 3734.5    time 6h 14m 26s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 370   kimg 3744.6    time 6h 15m 26s   sec/tick 59.7    sec/kimg 5.90    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 371   kimg 3754.7    time 6h 16m 27s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 372   kimg 3764.8    time 6h 17m 27s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 373   kimg 3774.9    time 6h 18m 27s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 374   kimg 3785.1    time 6h 19m 27s   sec/tick 59.6    sec/kimg 5.89    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 375   kimg 3795.2    time 6h 20m 27s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 376   kimg 3805.3    time 6h 21m 28s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 377   kimg 3815.4    time 6h 22m 29s   sec/tick 60.6    sec/kimg 5.98    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 378   kimg 3825.5    time 6h 23m 28s   sec/tick 59.5    sec/kimg 5.88    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 379   kimg 3835.7    time 6h 24m 28s   sec/tick 59.7    sec/kimg 5.90    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 380   kimg 3845.8    time 6h 25m 29s   sec/tick 60.4    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 381   kimg 3855.9    time 6h 26m 29s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 382   kimg 3866.0    time 6h 27m 29s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 383   kimg 3876.1    time 6h 28m 30s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 384   kimg 3886.3    time 6h 29m 29s   sec/tick 59.3    sec/kimg 5.86    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 385   kimg 3896.4    time 6h 30m 30s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 386   kimg 3906.5    time 6h 31m 30s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 387   kimg 3916.6    time 6h 32m 30s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 388   kimg 3926.7    time 6h 33m 30s   sec/tick 59.6    sec/kimg 5.89    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 389   kimg 3936.9    time 6h 34m 30s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 390   kimg 3947.0    time 6h 35m 31s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 391   kimg 3957.1    time 6h 36m 31s   sec/tick 59.6    sec/kimg 5.89    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 392   kimg 3967.2    time 6h 37m 31s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 393   kimg 3977.3    time 6h 38m 32s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 394   kimg 3987.5    time 6h 39m 32s   sec/tick 59.7    sec/kimg 5.90    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 395   kimg 3997.6    time 6h 40m 32s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 396   kimg 4007.7    time 6h 41m 32s   sec/tick 59.7    sec/kimg 5.90    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 397   kimg 4017.8    time 6h 42m 32s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 398   kimg 4027.9    time 6h 43m 32s   sec/tick 59.7    sec/kimg 5.90    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 399   kimg 4038.1    time 6h 44m 32s   sec/tick 59.5    sec/kimg 5.88    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 400   kimg 4048.2    time 6h 45m 32s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 401   kimg 4058.3    time 6h 46m 34s   sec/tick 59.7    sec/kimg 5.90    maintenance 2.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 402   kimg 4068.4    time 6h 47m 34s   sec/tick 59.9    sec/kimg 5.91    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 403   kimg 4078.5    time 6h 48m 35s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 404   kimg 4088.7    time 6h 49m 35s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 405   kimg 4098.8    time 6h 50m 35s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 406   kimg 4108.9    time 6h 51m 35s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 407   kimg 4119.0    time 6h 52m 36s   sec/tick 59.7    sec/kimg 5.90    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 408   kimg 4129.1    time 6h 53m 35s   sec/tick 59.6    sec/kimg 5.89    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 409   kimg 4139.3    time 6h 54m 36s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 410   kimg 4149.4    time 6h 55m 36s   sec/tick 59.6    sec/kimg 5.89    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 411   kimg 4159.5    time 6h 56m 36s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 412   kimg 4169.6    time 6h 57m 36s   sec/tick 59.1    sec/kimg 5.84    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 413   kimg 4179.7    time 6h 58m 36s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 414   kimg 4189.9    time 6h 59m 36s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 415   kimg 4200.0    time 7h 00m 36s   sec/tick 59.3    sec/kimg 5.86    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 416   kimg 4210.1    time 7h 01m 36s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 417   kimg 4220.2    time 7h 02m 36s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 418   kimg 4230.3    time 7h 03m 36s   sec/tick 59.4    sec/kimg 5.87    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 419   kimg 4240.5    time 7h 04m 36s   sec/tick 59.7    sec/kimg 5.90    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 420   kimg 4250.6    time 7h 05m 37s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 421   kimg 4260.7    time 7h 06m 37s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 422   kimg 4270.8    time 7h 07m 38s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 423   kimg 4280.9    time 7h 08m 38s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 424   kimg 4291.1    time 7h 09m 39s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 425   kimg 4301.2    time 7h 10m 39s   sec/tick 60.2    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 426   kimg 4311.3    time 7h 11m 40s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 427   kimg 4321.4    time 7h 12m 40s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 428   kimg 4331.5    time 7h 13m 39s   sec/tick 59.1    sec/kimg 5.84    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 429   kimg 4341.7    time 7h 14m 40s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 430   kimg 4351.8    time 7h 15m 41s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 431   kimg 4361.9    time 7h 16m 41s   sec/tick 60.2    sec/kimg 5.94    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 432   kimg 4372.0    time 7h 17m 41s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 433   kimg 4382.1    time 7h 18m 42s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 434   kimg 4392.3    time 7h 19m 42s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 435   kimg 4402.4    time 7h 20m 42s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 436   kimg 4412.5    time 7h 21m 42s   sec/tick 59.5    sec/kimg 5.88    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 437   kimg 4422.6    time 7h 22m 43s   sec/tick 60.9    sec/kimg 6.02    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 438   kimg 4432.7    time 7h 23m 44s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 439   kimg 4442.9    time 7h 24m 43s   sec/tick 59.2    sec/kimg 5.85    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 440   kimg 4453.0    time 7h 25m 44s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 441   kimg 4463.1    time 7h 26m 45s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 442   kimg 4473.2    time 7h 27m 45s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 443   kimg 4483.3    time 7h 28m 45s   sec/tick 59.7    sec/kimg 5.90    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 444   kimg 4493.5    time 7h 29m 45s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 445   kimg 4503.6    time 7h 30m 45s   sec/tick 59.7    sec/kimg 5.90    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 446   kimg 4513.7    time 7h 31m 45s   sec/tick 59.3    sec/kimg 5.86    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 447   kimg 4523.8    time 7h 32m 45s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 448   kimg 4533.9    time 7h 33m 45s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 449   kimg 4544.1    time 7h 34m 46s   sec/tick 60.2    sec/kimg 5.94    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 450   kimg 4554.2    time 7h 35m 46s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 451   kimg 4564.3    time 7h 36m 46s   sec/tick 59.2    sec/kimg 5.85    maintenance 0.8    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 452   kimg 4574.4    time 7h 37m 47s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 453   kimg 4584.5    time 7h 38m 47s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 454   kimg 4594.7    time 7h 39m 48s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 455   kimg 4604.8    time 7h 40m 48s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 456   kimg 4614.9    time 7h 41m 48s   sec/tick 59.6    sec/kimg 5.89    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 457   kimg 4625.0    time 7h 42m 48s   sec/tick 60.1    sec/kimg 5.94    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 458   kimg 4635.1    time 7h 43m 48s   sec/tick 59.6    sec/kimg 5.89    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 459   kimg 4645.3    time 7h 44m 49s   sec/tick 60.4    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 460   kimg 4655.4    time 7h 45m 49s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 461   kimg 4665.5    time 7h 46m 50s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 462   kimg 4675.6    time 7h 47m 50s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 463   kimg 4685.7    time 7h 48m 49s   sec/tick 59.5    sec/kimg 5.88    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 464   kimg 4695.9    time 7h 49m 50s   sec/tick 60.5    sec/kimg 5.98    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 465   kimg 4706.0    time 7h 50m 50s   sec/tick 59.6    sec/kimg 5.89    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 466   kimg 4716.1    time 7h 51m 51s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 467   kimg 4726.2    time 7h 52m 51s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 468   kimg 4736.3    time 7h 53m 51s   sec/tick 60.1    sec/kimg 5.93    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 469   kimg 4746.5    time 7h 54m 52s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 470   kimg 4756.6    time 7h 55m 52s   sec/tick 60.3    sec/kimg 5.96    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 471   kimg 4766.7    time 7h 56m 52s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.2    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 472   kimg 4776.8    time 7h 57m 53s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 473   kimg 4786.9    time 7h 58m 52s   sec/tick 59.2    sec/kimg 5.85    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 474   kimg 4797.1    time 7h 59m 52s   sec/tick 59.6    sec/kimg 5.89    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 475   kimg 4807.2    time 8h 00m 53s   sec/tick 60.2    sec/kimg 5.95    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 476   kimg 4817.3    time 8h 01m 53s   sec/tick 59.8    sec/kimg 5.90    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 477   kimg 4827.4    time 8h 02m 53s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 478   kimg 4837.5    time 8h 03m 53s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 479   kimg 4847.7    time 8h 04m 54s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 480   kimg 4857.8    time 8h 05m 54s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 481   kimg 4867.9    time 8h 06m 54s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 482   kimg 4878.0    time 8h 07m 55s   sec/tick 60.4    sec/kimg 5.97    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 483   kimg 4888.1    time 8h 08m 55s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 484   kimg 4898.3    time 8h 09m 55s   sec/tick 59.7    sec/kimg 5.90    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 485   kimg 4908.4    time 8h 10m 56s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 486   kimg 4918.5    time 8h 11m 56s   sec/tick 59.8    sec/kimg 5.91    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 487   kimg 4928.6    time 8h 12m 56s   sec/tick 59.9    sec/kimg 5.92    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 488   kimg 4938.7    time 8h 13m 56s   sec/tick 59.6    sec/kimg 5.89    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 489   kimg 4948.9    time 8h 14m 57s   sec/tick 60.0    sec/kimg 5.92    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 490   kimg 4959.0    time 8h 15m 57s   sec/tick 60.0    sec/kimg 5.93    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 491   kimg 4969.1    time 8h 16m 57s   sec/tick 59.5    sec/kimg 5.87    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 492   kimg 4979.2    time 8h 17m 57s   sec/tick 59.7    sec/kimg 5.90    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 493   kimg 4989.3    time 8h 18m 57s   sec/tick 60.0    sec/kimg 5.92    maintenance 0.4    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 494   kimg 4999.5    time 8h 19m 56s   sec/tick 59.1    sec/kimg 5.84    maintenance 0.3    cpumem 2.57   gpumem 37.10  reserved 40.55 
+tick 495   kimg 5000.0    time 8h 20m 00s   sec/tick 3.0     sec/kimg 5.52    maintenance 0.5    cpumem 2.57   gpumem 37.10  reserved 40.55 
+
+Exiting...
